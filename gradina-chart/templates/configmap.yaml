@@ -1,0 +1,12 @@
+{{/* ConfigMap generat din values.yaml */}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "gradina-chart.fullname" . }}-config
+  labels:
+    {{- include "gradina-chart.labels" . | nindent 4 }}
+data:
+  APP_NAME: {{ .Values.app.name | quote }}
+  APP_ENV: {{ .Values.app.env | quote }}
+  DB_HOST: {{ .Values.app.dbHost | quote }}
+  DB_PORT: {{ .Values.app.dbPort | quote }}

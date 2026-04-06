@@ -1,0 +1,11 @@
+🌱 Gradina Inteligenta deployed!
+
+{{- if .Values.ingress.enabled }}
+  Access: http://{{ .Values.ingress.host }}:8080
+{{- else }}
+  Run: kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "gradina-chart.fullname" . }} 8080:{{ .Values.service.port }}
+  Access: http://localhost:8080
+{{- end }}
+
+Replicas: {{ .Values.replicaCount }}
+Environment: {{ .Values.app.env }}

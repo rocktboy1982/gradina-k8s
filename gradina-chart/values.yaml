@@ -1,0 +1,47 @@
+# values.yaml = configurarea centrala a chart-ului
+# Fiecare valoare poate fi overridden la install:
+#   helm install ... --set replicaCount=5
+#   helm install ... -f prod-values.yaml
+
+replicaCount: 2
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "alpine"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: gradina.localhost
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+
+# Config aplicatie (devin ConfigMap)
+app:
+  name: "Gradina Inteligenta"
+  env: development
+  dbHost: postgres-service
+  dbPort: "5432"
+
+# Secrete (in productie: External Secrets / Sealed Secrets)
+secrets:
+  dbPassword: "demo-password-change-me"
+  apiKey: "demo-api-key"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+
+serviceAccount:
+  create: false
