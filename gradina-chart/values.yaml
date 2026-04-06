@@ -3,7 +3,7 @@
 #   helm install ... --set replicaCount=5
 #   helm install ... -f prod-values.yaml
 
-replicaCount: 2
+replicaCount: 3
 
 image:
   repository: nginx
